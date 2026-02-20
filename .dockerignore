@@ -1,0 +1,35 @@
+# Git and env
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+
+# Dependencies and build
+node_modules
+.next
+frontend/dist
+frontend/build
+backend/.venv
+backend/venv
+__pycache__
+*.pyc
+*.egg-info
+dist
+build
+
+# Docs and specs (not needed in runtime image)
+specs
+*.md
+!README.md
+
+# IDE and test
+.vscode
+.idea
+.coverage
+htmlcov
+.pytest_cache
+frontend/coverage
+
+# Logs
+*.log

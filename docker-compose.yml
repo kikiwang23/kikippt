@@ -1,0 +1,36 @@
+# AgentSlide 本地开发：数据库与 RAG 服务（无需本机安装）
+# 使用方式：在仓库根目录执行 docker compose up -d
+# 再启动 backend 与 frontend，见 README / specs/001-agentslide-core/quickstart.md
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: agentslide-postgres
+    environment:
+      POSTGRES_USER: agentslide
+      POSTGRES_PASSWORD: agentslide_dev
+      POSTGRES_DB: agentslide
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agentslide -d agentslide"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # RAGFlow：按官方文档需单独完整部署（含 MySQL/ES 等）。
+  # 若使用官方一键 compose，请参见 https://github.com/infiniflow/ragflow/tree/main/docker
+  # 此处提供可选轻量占位，仅当使用 RAGFlow 独立镜像时取消注释并配置环境变量。
+  # ragflow:
+  #   image: infiniflow/ragflow:v0.24.0
+  #   container_name: agentslide-ragflow
+  #   ports:
+  #     - "9380:9380"
+  #   environment:
+  #     - RAGFLOW_SERVER_PORT=9380
+  #   # 生产/完整部署请使用 RAGFlow 官方 docker-compose
+
+volumes:
+  postgres_data:
